@@ -2,6 +2,16 @@
 
 ## Not released yet
 
+- **VS Code, send form:** the only way to save a form was its Save button, and closing a form
+  dropped its changes without a word. Now Ctrl+S (Cmd+S on macOS) saves the form while it is the
+  active tab, and says what is missing when it cannot be saved yet. A form with changes that
+  are not saved has ● before its tab title. Closing a form of a saved line (opened from one, or
+  saved once in its tab) with changes asks Save / Don't save / Cancel (VS Code closes the tab
+  first, so Cancel opens the form again with the changes); a form that was never saved closes
+  without a question, as before. A form of a saved line stays the form of its line also when
+  another protocol is chosen in it (before, it became "not saved"): Save puts the new line in
+  place of the old one. (#4)
+
 - **VS Code, live Together tab:** on a port with no new message, `End` and the "↓ latest" button
   did nothing until the next message came. They now select the last row at once, scroll to it and
   follow again, as `End` does in the live session tab (#6).

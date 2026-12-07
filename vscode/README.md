@@ -288,7 +288,7 @@ the trash (Move to trash…).
   **Send with this protocol…**) it asks `host:port` first. The form: rules file, rate, count,
   invalid, truncate, steady or wild, seed, keep, fixed fields (`--set`), the command line, and
   **the next messages** (`/api/send-preview`; nothing is sent). **▷ Start sending**, ■ Stop
-  sending, **Save**.
+  sending, **Save** (also Ctrl+S, Cmd+S on macOS, while the form is the active tab).
 - **Recordings.** A session's row is its date and time ("Nov 24 14:58"), with its duration,
   messages and anomalies (warned messages ⚠, decoding errors ✗): "12 min · 100,000 msg · 3 ⚠
   0 ✗"; the session recorded now shows "recording" (its numbers are in its live view); one
@@ -429,6 +429,21 @@ SIRR refuses is listed in one message at the end. One row gets the question it a
   line has Start again and a note says how it ended ("Sent 5,000 in 8 min 20 s"), or the problem
   in red. The Send tree and the forms share one look at the running sends: every second while
   something sends or a send form of a saved protocol is open, none otherwise.
+  **Ctrl+S** (Cmd+S on macOS) saves the form as Save does, while the form is the active tab
+  (a VS Code keybinding: Keyboard Shortcuts, `sirr.saveSendForm`; text editors and other tabs keep
+  their own Ctrl+S). When the form cannot be saved yet, its red line says what is missing
+  ("Port: give a number between 1 and 65535."); a form of a saved line without changes has
+  nothing to save, and Ctrl+S does nothing there. A form has changes when its "runs:" line is not
+  the one it had when it opened or was saved last; then its tab title starts with ● ("● send ·
+  demo → 5005"). A form of a saved line (opened from one, or saved once in its tab) with
+  changes asks when it is closed. It stays the form of its line also when you choose another
+  protocol in it: Save puts the new line in place of the old one. VS Code closes a tab before it tells SIRR, so the question
+  comes after the close: **Save** saves it (when it cannot be saved, it opens again with your
+  values and says why), **Don't save** drops the changes, **Cancel** (or Esc) opens the form
+  again with your values. A form without changes, and a form that was never saved, close without
+  a question. When the window closes or reloads,
+  nothing asks and the values of an open form are not kept: save first (the ● shows which forms
+  have changes).
 - **Recordings**: `protocol@port` folders with their sessions, the one being recorded
   marked; a click opens the session tab. A session's menu: Open · Together · Replay… ·
   Export… · Open in the browser · Move to trash…; the session recorded now has the same menu

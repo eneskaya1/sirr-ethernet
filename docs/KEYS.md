@@ -57,6 +57,8 @@ Not in the table:
   `[` typed with AltGr or Option on keyboard layouts that need it (many European layouts).
 - In a live Together tab, `s` and `r` act on every port that the tab shows (D-57): `r` asks
   once and names each port; if one port cannot start its next session, nothing goes to the trash.
+- The send form of VS Code has one key: `Ctrl+S` (`Cmd+S` on macOS) saves it, as VS Code's
+  own save key saves an editor (a VS Code keybinding, only while a send form is the active tab).
 - In VS Code the actions of the session tab are also `SIRR:` commands in the Command Palette,
   where their keys can be changed (Keyboard Shortcuts).
 

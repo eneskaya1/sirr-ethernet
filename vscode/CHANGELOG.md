@@ -2,6 +2,13 @@
 
 ## Not released yet
 
+- Send form: Ctrl+S (Cmd+S on macOS) saves it, as its Save does; when it cannot be saved yet, it
+  says what is missing. A form with changes that are not saved has ● before its title; closing a
+  form of a saved line with changes asks Save / Don't save / Cancel (Cancel opens it again with
+  the changes). A form that was never saved closes without a question, as before. A form of a
+  saved line stays the form of its line also when another protocol is chosen in it: Save puts
+  the new line in place of the old one. (#4)
+
 - Live Together tab: `End` and "↓ latest" select the last row and follow again at once, also when no new message comes (#6).
 
 - A session tab opens an ended session of more than 100,000 messages whole (it stopped at #100,000 or stayed empty); the bar says how far the load is. Together gets all messages of its ended sessions too (#7).
