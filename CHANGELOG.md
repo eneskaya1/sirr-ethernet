@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 1.0.8
 
 - **VS Code, live Together tab:** New session and Reset were only the keys `s` and `r`. They
   are now also in the tab's "…" menu and `SIRR:` commands in the Command Palette while a live

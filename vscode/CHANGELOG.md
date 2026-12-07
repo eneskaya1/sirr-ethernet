@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 1.0.8
 
 - Live Together tab: New session and Reset… are also in its "…" menu and the Command Palette, as in a live session tab; they act on every port the tab shows, as `s` and `r` (D-57).
 
