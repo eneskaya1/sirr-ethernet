@@ -2,6 +2,24 @@
 
 ## Not released yet
 
+- **VS Code, a large session that has ended (#7):** a session of more than 100,000 messages
+  opened incomplete or empty. The header said 100,000 messages, End stopped at #100,000, and a
+  session of 660,000 messages showed no list for minutes. The tab got the first 100,000 messages
+  of the index and asked for the rest only while the session was recorded. It now asks for the
+  rest at once, also of an ended session, and the bar says how far the load is ("Loading…
+  200,000 of 660,000 messages"). Together had the same fault and is fixed too.
+- **VS Code, Rule hits (#10):** the Rule hits view had a row for each warning text. The text
+  holds the value, so one rule became many rows (`header.version` once for 3 and once for 0),
+  and a `never_decreases` rule a row for each break: 13 rules gave 201 rows and "+5,680 more".
+  The view now has one row for each section of the rules file, named as the file writes it
+  (`status.active #working`), most hits first, with its condition and its check in the tooltip;
+  a click shows the messages of that section, as the CodeLens of the rules file does. The line
+  in the tab names the rule broken most, "+N more" counts the rules, and its number stays the
+  warnings of all of them. When a recorded session ends, its rule hits are asked once more, so
+  that the line and the view are not left behind the Warnings count. Two sections with the
+  same field and the same condition (they differ only by their label or by an index) are one
+  row, as the CodeLens counts them.
+
 - **VS Code, live Together tab:** `r` (Reset) and `s` (New session) did nothing. They now act on
   every port that the tab shows (D-57, #5). `s` keeps the sessions and starts the next ones. `r`
   first asks in one question that names each port and its sessions; then every port starts its
