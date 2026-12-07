@@ -2,6 +2,9 @@
 
 ## Not released yet
 
+- **Session tab:** Chart a field and What changes are filled buttons, so that they stand apart
+  from the bar and from the filter chips beside them (they were outlines of the same look).
+
 - **VS Code, send form:** the only way to save a form was its Save button, and closing a form
   dropped its changes without a word. Now Ctrl+S (Cmd+S on macOS) saves the form while it is the
   active tab, and says what is missing when it cannot be saved yet. A form with changes that

@@ -2,6 +2,9 @@
 
 ## Not released yet
 
+- **Session tab:** Chart a field and What changes are filled buttons, so that they stand apart
+  from the bar and from the filter chips beside them (they were outlines of the same look).
+
 - Send form: Ctrl+S (Cmd+S on macOS) saves it, as its Save does; when it cannot be saved yet, it
   says what is missing. A form with changes that are not saved has ● before its title; closing a
   form of a saved line with changes asks Save / Don't save / Cancel (Cancel opens it again with
