@@ -2,6 +2,10 @@
 
 ## Not released yet
 
+- **VS Code, live Together tab:** on a port with no new message, `End` and the "↓ latest" button
+  did nothing until the next message came. They now select the last row at once, scroll to it and
+  follow again, as `End` does in the live session tab (#6).
+
 - **VS Code, a large session that has ended (#7):** a session of more than 100,000 messages
   opened incomplete or empty. The header said 100,000 messages, End stopped at #100,000, and a
   session of 660,000 messages showed no list for minutes. The tab got the first 100,000 messages
