@@ -2,6 +2,11 @@
 
 ## Not released yet
 
+- A data folder of 0.18 or before stopped the extension with "sirr report --serve ended with
+  code 1". It now asks to migrate it, with what changes and a Migrate button, and starts after
+  Migrate without a reload. Without it the views say how to migrate later (SIRR: Migrate the
+  data folder).
+
 - **Session tab:** Chart a field and What changes are filled buttons, so that they stand apart
   from the bar and from the filter chips beside them (they were outlines of the same look).
 
