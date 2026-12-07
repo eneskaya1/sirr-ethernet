@@ -2,6 +2,32 @@
 
 ## Not released yet
 
+- **Saved runs:** `--save` and `sirr saved add` could make a saved run that does not start.
+  The same command with `--save lab` two times added its line two times, and a line was added
+  although the saved run then could not start with it (two protocols on one port that SIRR
+  cannot tell apart); `sirr run --saved lab` then refused to start, and the lines had to be
+  removed by hand. Saving now checks as starting does: a line that is in the saved run already
+  is not added again (`sirr run --save` says so in one line and starts; `sirr saved add` and
+  the control API say so as an error), and a line with which the saved run would not start is
+  refused when it is added, with the reason the start would give. This holds for VS Code and
+  the browser viewer too (Add a line…, Save… of a run, the listen form with a saved run).
+
+- **Session names:** SIRR prints a session as `meter@5005/20261204-232724`, and
+  `sirr session delete` took that name, but `sirr review`, `sirr export`, `sirr replay` and
+  `sirr report` refused it ("not a session folder"); they took only the folder or
+  `meter@5005`. Every command that takes a session now takes the same forms: RUN/SESSION as
+  SIRR prints it, RUN alone (its sessions, as before) and a session folder. A name that
+  matches nothing is refused with these forms and, when the run exists, its sessions.
+
+- **Ports without a recording:** a run stopped before any datagram came said "the session
+  had no messages; it was removed", but its folders stayed (`recordings/demo@5002`,
+  `port-5002-unmatched`), and `sirr protocol list` then said "RECORDED ON PORT 5001, 5002,
+  5003" for ports with no recording. Now the run's folder is removed with its last session
+  when nothing else is in it (never one that another run records into, or that holds a file of
+  yours), and `sirr protocol list`, `/api/protocols` and the protocols of the browser viewer's
+  Monitor screen name only the ports with a session. Empty folders of earlier versions stay on disk, but are
+  not listed.
+
 - **Windows package:** the zip now holds the VS Code extension (`sirr-<version>.vsix`), and
   `install.cmd` installs it when VS Code is on the computer, so that one download installs
   both and their versions agree. Without VS Code the extension is skipped and its file is kept
