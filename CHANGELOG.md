@@ -2,6 +2,19 @@
 
 ## Not released yet
 
+- **VS Code, live Together tab:** New session and Reset were only the keys `s` and `r`. They
+  are now also in the tab's "…" menu and `SIRR:` commands in the Command Palette while a live
+  Together tab is the active one, with the names they have in a live session tab, and do what
+  the keys do: act on every port that the tab shows (D-57).
+
+- **VS Code, a live view of a session without a message:** after `r` (Reset) and Stop, or a
+  Stop of a run that never got a message, the live tab stayed on a session that SIRR had removed
+  (SIRR keeps no empty session). It said in red "This session ended without a message", its
+  Export, Replay and Together buttons failed ("not a session folder"), and the Output said "the
+  session is kept". The tab now closes by itself, as the tab of a session moved to the trash
+  does, and the status bar and the Output say why. A live Together tab whose sessions all ended
+  without a message closes the same way.
+
 - **Browser viewer, counts of one:** the status bar said "1 messages", as did Together's
   status bar and the "changed in" hint of a field in the message panel. They now say
   "1 message".

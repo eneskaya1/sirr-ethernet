@@ -491,6 +491,9 @@ function registerCommands(context, api, views, output, refresh, tools, rules, se
       in a modal question; the ended sessions go to the trash. */
   async function switchSessions(action, ctx) {
     if (ctx && ctx.together) return switchTogether(action, ctx.together);
+    // D-57: the "…" menu or the Command Palette of the active Together tab: as its key (its page
+    // sends its sessions, then switchTogether as above)
+    if (!(ctx && ctx.session) && sessions.togetherTabs && sessions.togetherTabs.press(action === "reset" ? "r" : "s")) return null;
     const tab = sessions.tabOf(ctx);
     const path = ctx && ctx.session ? String(ctx.session) : tab ? String(tab.path) : null;
     if (!path) { vscode.window.showInformationMessage("SIRR: open a live view first (a port that listens in Monitor)."); return null; }
@@ -780,7 +783,7 @@ function registerCommands(context, api, views, output, refresh, tools, rules, se
       try { names = ((await api.get("running")).runs || []).map(r => r.name); } catch (error) { /* asked without the list */ }
       if (names && !names.length) { vscode.window.showInformationMessage("SIRR: nothing listens on this computer."); return; }
       const stop = "Stop every run";
-      const yes = await vscode.window.showWarningMessage(stopAllQuestion(names), { modal: true, detail: "sirr stop --all; the sessions are kept." }, stop);
+      const yes = await vscode.window.showWarningMessage(stopAllQuestion(names), { modal: true, detail: "sirr stop --all; what was recorded is kept." }, stop);
       if (yes !== stop) return;
       const nothing = stopNothingText(await act("stop", { all: true }), { all: true });
       if (nothing) vscode.window.showInformationMessage(nothing);

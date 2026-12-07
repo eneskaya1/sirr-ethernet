@@ -826,7 +826,8 @@ def test_a_live_tab_whose_session_is_gone_ends() -> None:
     assert "if (S.error) renderError();" in session
     together = (VSCODE / "media" / "together.js").read_text(encoding="utf-8")
     gone = together.split("if (gone.length === sessions.length) {", 1)[1].split("return;", 1)[0]
-    assert 'vscode.postMessage({ type: "ended" })' in gone
+    assert 'vscode.postMessage({ type: "ended", gone: true, count: sessions.reduce((n, s) => n + s.count, 0) })' in gone
+    # the extension closes such a tab and says why (tests/test_vscode_gone_session.py)
 
 
 @pytest.mark.skipif(not JSC.exists(), reason="needs JavaScriptCore's jsc (macOS)")
@@ -1187,11 +1188,14 @@ const served = {};     // path -> the end of the index the page got
 const lives = [];      // the looks of each /api/live request: [{path, from}]
 const posted = [];     // what the page told the extension (state, ended)
 const hitsPosted = []; // the rule hits it told the extension (the Rule hits view)
+const keysPosted = []; // the keys it gave the extension to act on (s, r)
 var hitsOf = count => ({ hits: [], rules: 0, more: 0, other: 0, fields: [] });  // the overview of a session of `count` messages
 function liveAnswer(looks) {
   let budget = BUDGET;
   const heads = [], blobs = [];
   for (const look of looks) {
+    // a session that is gone (SIRR keeps no empty session): its look fails as the server's does
+    if (!sessions[look.path]) { heads.push({ path: look.path, error: `not a folder: ${look.path}`, status: 404 }); blobs.push(new Uint8Array(0)); continue; }
     const s = sessions[look.path], count = s.count, have = look.from > count ? 0 : look.from, end = Math.min(count, have + budget), n = end - have;
     budget -= n;
     const blob = new ArrayBuffer(13 * n), ts = new Float64Array(blob, 0, n), st = new Uint8Array(blob, 12 * n, n);
@@ -1222,8 +1226,9 @@ var acquireVsCodeApi = () => ({
       else if (m.name === "rows") data = { rows: [] };
       else if (m.name === "running") data = { runs: [] };
       setTimeout(() => deliver({ type: "reply", id: m.id, ok: true, data }), 2);
-    } else if (m.type === "state" || m.type === "ended") posted.push({ type: m.type, count: m.count, running: m.running });
+    } else if (m.type === "state" || m.type === "ended") posted.push({ type: m.type, count: m.count, running: m.running, ...(m.gone ? { gone: true } : {}) });
     else if (m.type === "hits") hitsPosted.push(m);
+    else if (m.type === "key") keysPosted.push(m);
   },
 });
 /** `then()` once the page has been quiet for a while (no message either way). */
@@ -1994,10 +1999,10 @@ def test_closing_a_live_tab_asks_only_when_it_should() -> None:
     assert got["ask"] == [True, False, False, False, False, False, True, False]
     assert got["question"] == [
         {"message": "demo@5001 still records (1,779 messages). Stop recording?",
-         "detail": "Stop recording stops udp/5001; the session is kept."},
+         "detail": "Stop recording stops udp/5001; what was recorded is kept."},
         {"message": "demo@5001 still records (1 message). Stop recording?",
-         "detail": "Stop recording stops udp/5001: demo@5001, status@5001. The sessions are kept."},
-        {"message": "demo@5001 still records. Stop recording?", "detail": "Stop recording stops udp/5001; the session is kept."}]
+         "detail": "Stop recording stops udp/5001: demo@5001, status@5001. What was recorded is kept."},
+        {"message": "demo@5001 still records. Stop recording?", "detail": "Stop recording stops udp/5001; what was recorded is kept."}]
     assert got["all"] == ["Stop every run? demo@5001, status@5001, demo@5014", "Stop every run?"]
 
 
@@ -4013,7 +4018,7 @@ def test_save_and_reset_in_the_menu_of_a_live_tab_and_the_palette() -> None:
     assert _title_icons(live) == TITLE_ICONS[True] and len(_title_icons(live, more=True)) <= 8
     # the Command Palette while a live tab is active; no keybinding (the page forwards s and r)
     palette = {m["command"]: m["when"] for m in manifest["menus"]["commandPalette"]}
-    assert palette["sirr.session.save"] == palette["sirr.session.reset"] == "sirr.sessionLive"
+    assert palette["sirr.session.save"] == palette["sirr.session.reset"] == "sirr.sessionLive || sirr.togetherTabLive"  # D-57: also Together
     assert not [k for k in manifest["keybindings"] if k["command"] in ("sirr.session.save", "sirr.session.reset")]
 
 

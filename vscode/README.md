@@ -179,7 +179,8 @@ the trash (Move to trash…).
   unmatched message; `g` goes to a time of day (`09:12:14`), `+5` / `-5` rows or `+10s` /
   `-10s` from the selected row; `s` (New session) and `r` (Reset) on every port a live Together view
   shows (D-57: `r` asks once and names each port and its sessions; if one port cannot start its
-  next session, nothing goes to the trash and a warning names that port); `?` the list of the keys. Each column shows its message's fields as a
+  next session, nothing goes to the trash and a warning names that port; both are also in the
+  tab's "…" menu and the Command Palette, as for a live session tab); `?` the list of the keys. Each column shows its message's fields as a
   tree, as the session tab's message panel (⌄ / › on structures and arrays, the values on the
   right; the first level open). The tree has one fold state for all columns: a click on a node
   folds or unfolds it, by its path, in every column, so the sessions stay side by side line for
@@ -270,6 +271,13 @@ the trash (Move to trash…).
   after the tab is closed, so the tab is gone either way. Not asked when the run has ended or
   the window closes; `sirr.askOnCloseLive` turns it off. **Stop every run** (Monitor title)
   asks too and lists the runs; a single ■ does not ask.
+- **A live view of a session without a message.** SIRR keeps no empty session: when the run
+  stops (also after a Reset), a session that got no message is removed. Its live view then
+  closes by itself, as the tab of a session moved to the trash does, and the status bar says
+  why ("demo@5005 ended without a message: SIRR keeps no empty session, so its tab closed").
+  The same for a live Together view whose sessions all ended without a message; in a live
+  Together view with other sessions, such a session only leaves the view. A tab that is not
+  shown when its run stops closes when it is shown again.
 - **New session and Reset** (D-41 point 4): the terminal's `s` and `r` for the run of a
   live view, in the tab's "…" menu and the Command Palette. **New session: keep this one, start
   the next (s)** runs `sirr session save --port N`; **Reset: move this session to the trash,
@@ -278,7 +286,9 @@ the trash (Move to trash…).
   --yes`. Both end every session of the port at the same moment (each protocol on it and its
   unmatched session) and the run goes on: the live view opens on the next session in the same
   place, and the status bar says what was kept or discarded. The kept session is in
-  Recordings; a discarded one is in the data folder's `.trash`.
+  Recordings; a discarded one is in the data folder's `.trash`. In a live Together view the same
+  two items of the "…" menu and the Command Palette act on every port that the view shows, as its
+  `s` and `r` (D-57).
 - **Forms and input boxes.** "Listen on a port…", Add a line…, Save
   to…, Copy this protocol…, New rules file (a copy)… and Add protocol open a small form in an
   editor tab with the command line it will run. **Save as a saved run…** asks in VS Code's box
